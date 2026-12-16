@@ -97,7 +97,7 @@ function render(){
   $('sumbtn').disabled=!L;
   $('songs').innerHTML=!L?'<p style="color:#8a96a3;text-align:center">'+tr('empty_no_list')+'</p>':L.songs.length?L.songs.map(function(s){var sk='s'+s.id;
     return'<div class="song"><div class="sh"><button data-a="rs" data-s="'+s.id+'">✏️</button><b>'+esc(s.name)+'</b><button data-a="su" data-s="'+s.id+'">▲</button><button data-a="sd" data-s="'+s.id+'">▼</button><button class="'+(armed===sk?'armed':'')+'" data-a="ds" data-s="'+s.id+'">'+(armed===sk?tr('delete_q'):'🗑')+'</button></div>'+
-    s.takes.map(function(t){var tk='t'+t.id;return'<div class="take"><button class="go'+(t.run?' on':locked(t)?' lk':'')+'" data-a="tg" data-s="'+s.id+'" data-t="'+t.id+'">'+(t.run?'■':locked(t)?'🔒':'▶')+'</button><span class="t" data-t="'+t.id+'">'+fmt(ms(t,now),1)+'</span><small>'+dt(t.at)+'</small><button class="x'+(armed===tk?' armed':'')+'" data-a="dt" data-s="'+s.id+'" data-t="'+t.id+'">'+(armed===tk?tr('timer_reset_q'):'✕')+'</button></div>'}).join('')+
+    s.takes.map(function(t){var tk='t'+t.id;return'<div class="take"><button class="go'+(t.run?' on':locked(t)?' lk':'')+'" data-a="tg" data-s="'+s.id+'" data-t="'+t.id+'">'+(t.run?'■':locked(t)?'🔒':'▶')+'</button><span class="t" data-t="'+t.id+'">'+fmt(ms(t,now),1)+'</span><small>'+dt(t.at)+'</small><button class="x'+(armed===tk?' armed':'')+'" data-a="dt" data-s="'+s.id+'" data-t="'+t.id+'">'+(armed===tk?tr(s.takes.length>1?'delete_q':'timer_reset_q'):'✕')+'</button></div>'}).join('')+
     '<button class="o add" data-a="at" data-s="'+s.id+'">'+tr('add_take')+'</button></div>'}).join(''):'<p style="color:#8a96a3;text-align:center">'+tr('empty_no_song')+'</p>';
   save();
 }

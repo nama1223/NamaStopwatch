@@ -89,6 +89,7 @@ function locked(t){return t.acc>0&&!t.run&&!t.u}
 var $=function(i){return document.getElementById(i)},armed='',M=null,lastTog=0,SM={mode:'sum',edit:false,sid:''};
 function render(){
   var L=cur(),now=Date.now(),k='l'+(L&&L.id);
+  $('intro').style.display=L?'none':'block';
   $('sel').innerHTML='<option value=""'+(L?'':' selected')+'>'+tr('select_list')+'</option>'+S.lists.map(function(l){return'<option value="'+l.id+'"'+(L&&l.id===L.id?' selected':'')+'>'+esc(l.name)+'</option>'}).join('');
   [].forEach.call(document.querySelectorAll('[data-g=rl],[data-g=cl],[data-g=ul],[data-g=dn],[data-g=dl],[data-g=ns]'),function(b){b.disabled=!L});
   $('dl').textContent=armed===k?tr('delete_q'):'🗑';$('dl').classList.toggle('armed',armed===k);

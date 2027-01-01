@@ -1,5 +1,5 @@
 // 曲別ストップウォッチ Service Worker (Nama計算機と同じ方針: HTMLはNetwork-First+必ずサーバー確認)
-const CACHE_NAME = 'namastopwatch-v1';
+const CACHE_NAME = 'namastopwatch-v2';
 const CRITICAL = ['./', './index.html'];
 const OPTIONAL = ['./manifest.json', './icon192.png', './icon512.png'];
 self.addEventListener('install', event => {
@@ -16,7 +16,7 @@ self.addEventListener('install', event => {
   }).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('namastopwatch-') && k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;

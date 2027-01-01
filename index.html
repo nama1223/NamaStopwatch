@@ -192,5 +192,12 @@ $('lg-ja').onclick=function(){setLang('ja')};
 $('lg-en').onclick=function(){setLang('en')};
 applyLang();
 render();
+/* キャッシュ自動削除の対象から外すよう要求（同一オリジン全アプリ分が守られる） */
+(function(){try{
+  if(!navigator.storage||!navigator.storage.persist)return;
+  var ask=function(){navigator.storage.persisted().then(function(p){if(!p)return navigator.storage.persist();}).catch(function(){});};
+  ask();
+  window.addEventListener('pointerdown',ask,{once:true});
+}catch(e){}})();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js');
 </script></body></html>
